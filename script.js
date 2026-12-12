@@ -2,7 +2,6 @@
    PROFESSIONAL COFFEE PORTFOLIO JAVASCRIPT
 ========================================= */
 
-
 /* =========================================
    TYPING ANIMATION
 ========================================= */
@@ -36,8 +35,7 @@ function typeEffect() {
 
         if (letterIndex === currentWord.length) {
             deleting = true;
-
-            setTimeout(typeEffect, 1800);
+            window.setTimeout(typeEffect, 1800);
             return;
         }
     } else {
@@ -50,15 +48,11 @@ function typeEffect() {
 
         if (letterIndex === 0) {
             deleting = false;
-            wordIndex++;
-
-            if (wordIndex >= words.length) {
-                wordIndex = 0;
-            }
+            wordIndex = (wordIndex + 1) % words.length;
         }
     }
 
-    setTimeout(
+    window.setTimeout(
         typeEffect,
         deleting ? 50 : 100
     );
@@ -66,19 +60,19 @@ function typeEffect() {
 
 typeEffect();
 
-
 /* =========================================
    SCROLL REVEAL
 ========================================= */
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll("main section");
 
 if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-        function(entries) {
-            entries.forEach(function(entry) {
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
                 }
             });
         },
@@ -87,106 +81,115 @@ if ("IntersectionObserver" in window) {
         }
     );
 
-    sections.forEach(function(section) {
-        observer.observe(section);
+    sections.forEach(section => {
+        revealObserver.observe(section);
     });
 } else {
-    sections.forEach(function(section) {
+    sections.forEach(section => {
         section.classList.add("show");
     });
 }
-
 
 /* =========================================
    PROJECT BUTTONS
 ========================================= */
 
-const projectButtons = document.querySelectorAll(
-    ".project-button"
-);
-
-projectButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
+document.querySelectorAll(".project-button").forEach(button => {
+    button.addEventListener("click", () => {
         alert("Project details will be added soon.");
     });
 });
-
 
 /* =========================================
    NAVIGATION ACTIVE LINK
 ========================================= */
 
-const navLinks = document.querySelectorAll(
-    ".nav-links a"
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const observedSections = document.querySelectorAll(
+    "#about, #skills, #projects, #quiz, #exams, #project-evaluation, #contact"
 );
 
 function updateActiveLink() {
     let currentSection = "";
 
-    sections.forEach(function(section) {
-        const sectionTop = section.offsetTop - 150;
+    const marker = window.scrollY + 170;
 
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
+    observedSections.forEach(section => {
+        if (marker >= section.offsetTop) {
+            currentSection = section.id;
         }
     });
 
-    navLinks.forEach(function(link) {
-        link.classList.remove("active");
+    navLinks.forEach(link => {
+        const isActive =
+            link.getAttribute("href") === `#${currentSection}`;
 
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
-            link.classList.add("active");
-        }
+        link.classList.toggle("active", isActive);
     });
 }
 
-window.addEventListener("scroll", updateActiveLink);
-window.addEventListener("load", updateActiveLink);
+window.addEventListener(
+    "scroll",
+    updateActiveLink,
+    { passive: true }
+);
 
+window.addEventListener("load", updateActiveLink);
 
 /* =========================================
    COFFEE PARTICLE CLICK EFFECT
 ========================================= */
 
-document.addEventListener("click", function(event) {
-    // Prevent particles from appearing if clicking links or interactive items
-    if (event.target.tagName === 'A' || event.target.tagName === 'BUTTON') return;
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
-    const particle = document.createElement("span");
+if (!prefersReducedMotion) {
+    document.addEventListener("click", event => {
 
-    particle.textContent = "✦";
+        if (
+            event.target.closest(
+                "a, button, input, textarea, select, label"
+            )
+        ) {
+            return;
+        }
 
-    particle.style.position = "fixed";
-    particle.style.left = event.clientX + "px";
-    particle.style.top = event.clientY + "px";
-    particle.style.color = "#b78345";
-    particle.style.fontSize = "20px";
-    particle.style.pointerEvents = "none";
-    particle.style.zIndex = "9999";
-    particle.style.transition = "all 1s ease";
+        const particle = document.createElement("span");
 
-    document.body.appendChild(particle);
+        particle.textContent = "✦";
 
-    setTimeout(function() {
-        particle.style.transform =
-            "translateY(-70px) scale(1.8)";
+        Object.assign(particle.style, {
+            position: "fixed",
+            left: `${event.clientX}px`,
+            top: `${event.clientY}px`,
+            color: "#b78345",
+            fontSize: "20px",
+            pointerEvents: "none",
+            zIndex: "9999",
+            transition: "transform 1s ease, opacity 1s ease"
+        });
 
-        particle.style.opacity = "0";
-    }, 10);
+        document.body.appendChild(particle);
 
-    setTimeout(function() {
-        particle.remove();
-    }, 1000);
-});
+        requestAnimationFrame(() => {
+            particle.style.transform =
+                "translateY(-70px) scale(1.8)";
 
+            particle.style.opacity = "0";
+        });
+
+        window.setTimeout(() => {
+            particle.remove();
+        }, 1000);
+    });
+}
 
 /* =========================================
    PAGE LOAD ANIMATION
 ========================================= */
 
-window.addEventListener("load", function() {
+window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
