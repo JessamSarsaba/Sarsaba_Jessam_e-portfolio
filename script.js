@@ -2,9 +2,7 @@
    PROFESSIONAL COFFEE PORTFOLIO JAVASCRIPT
 ========================================= */
 
-/* =========================================
-   TYPING ANIMATION
-========================================= */
+/* TYPING ANIMATION */
 
 const typing = document.querySelector(".typing");
 
@@ -26,11 +24,7 @@ function typeEffect() {
     const currentWord = words[wordIndex];
 
     if (!deleting) {
-        typing.textContent = currentWord.substring(
-            0,
-            letterIndex + 1
-        );
-
+        typing.textContent = currentWord.substring(0, letterIndex + 1);
         letterIndex++;
 
         if (letterIndex === currentWord.length) {
@@ -39,11 +33,7 @@ function typeEffect() {
             return;
         }
     } else {
-        typing.textContent = currentWord.substring(
-            0,
-            letterIndex - 1
-        );
-
+        typing.textContent = currentWord.substring(0, letterIndex - 1);
         letterIndex--;
 
         if (letterIndex === 0) {
@@ -52,13 +42,11 @@ function typeEffect() {
         }
     }
 
-    window.setTimeout(
-        typeEffect,
-        deleting ? 50 : 100
-    );
+    window.setTimeout(typeEffect, deleting ? 50 : 100);
 }
 
 typeEffect();
+
 
 /* =========================================
    SCROLL REVEAL
@@ -84,11 +72,13 @@ if ("IntersectionObserver" in window) {
     sections.forEach(section => {
         revealObserver.observe(section);
     });
+
 } else {
     sections.forEach(section => {
         section.classList.add("show");
     });
 }
+
 
 /* =========================================
    PROJECT BUTTONS
@@ -99,6 +89,7 @@ document.querySelectorAll(".project-button").forEach(button => {
         alert("Project details will be added soon.");
     });
 });
+
 
 /* =========================================
    NAVIGATION ACTIVE LINK
@@ -129,13 +120,12 @@ function updateActiveLink() {
     });
 }
 
-window.addEventListener(
-    "scroll",
-    updateActiveLink,
-    { passive: true }
-);
+window.addEventListener("scroll", updateActiveLink, {
+    passive: true
+});
 
 window.addEventListener("load", updateActiveLink);
+
 
 /* =========================================
    COFFEE PARTICLE CLICK EFFECT
@@ -185,6 +175,7 @@ if (!prefersReducedMotion) {
         }, 1000);
     });
 }
+
 
 /* =========================================
    PAGE LOAD ANIMATION
