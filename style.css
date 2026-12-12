@@ -45,7 +45,9 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* NAVIGATION */
+/* =========================================
+   NAVIGATION AND HERO
+========================================= */
 
 .hero {
     min-height: 100vh;
@@ -134,7 +136,9 @@ nav {
     width: 100%;
 }
 
-/* HERO CONTENT */
+/* =========================================
+   HERO CONTENT
+========================================= */
 
 .hero-content {
     width: min(1000px, 86%);
@@ -240,7 +244,9 @@ nav {
     }
 }
 
-/* GENERAL SECTIONS */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
 
 section {
     width: min(1180px, 90%);
@@ -287,7 +293,9 @@ section > h2 {
     color: var(--coffee-dark);
 }
 
-/* ABOUT ME */
+/* =========================================
+   ABOUT ME
+========================================= */
 
 .about-card {
     max-width: 950px;
@@ -332,7 +340,9 @@ section > h2 {
     font-style: italic;
 }
 
-/* CARDS AND SKILLS */
+/* =========================================
+   CARDS AND SKILLS
+========================================= */
 
 .cards {
     display: grid;
@@ -386,7 +396,9 @@ section > h2 {
     overflow-wrap: anywhere;
 }
 
-/* PROJECTS */
+/* =========================================
+   PROJECTS
+========================================= */
 
 .project-card {
     position: relative;
@@ -426,7 +438,9 @@ section > h2 {
     color: var(--coffee-dark);
 }
 
-/* MY QUIZ */
+/* =========================================
+   QUIZ AND EXAM
+========================================= */
 
 .quiz-cards {
     align-items: start;
@@ -508,7 +522,9 @@ section > h2 {
     margin-top: 2px;
 }
 
-/* FINAL PROJECT EVALUATION */
+/* =========================================
+   FINAL PROJECT EVALUATION
+========================================= */
 
 #project-evaluation .about-card {
     margin-bottom: 24px;
@@ -517,6 +533,68 @@ section > h2 {
 #project-evaluation .about-content ul {
     margin: 10px 0 0 22px;
     color: var(--muted);
+}
+
+/* Evaluation photos */
+.evaluation-photos {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.evaluation-photos > h3 {
+    text-align: center;
+    color: var(--coffee-dark);
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.evaluation-photos > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.evaluation-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.evaluation-photo-card {
+    min-width: 0;
+    padding: 12px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.evaluation-photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.evaluation-photo-card figcaption {
+    padding: 12px 5px 3px;
+    text-align: center;
+    color: var(--coffee-light);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Evaluation table */
+.evaluation-cards {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 24px;
 }
 
 .evaluation-table-wrapper {
@@ -562,27 +640,46 @@ section > h2 {
     margin: 8px 0 22px;
 }
 
-#project-evaluation .cards {
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 24px;
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    padding: 25px 5%;
+    text-align: center;
+    background: var(--coffee-dark);
+    color: #d6c8bb;
+    font-size: 0.9rem;
 }
 
-/* RESPONSIVE DESIGN */
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     nav {
+        padding: 20px 0;
         flex-direction: column;
         justify-content: center;
-        padding: 20px 0;
     }
 
     .nav-links {
         justify-content: center;
-        gap: 15px;
+        gap: 15px 20px;
     }
 
     .hero-content {
-        padding: 65px 0 100px;
+        padding-top: 70px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 75px 0;
     }
 
     .cards,
@@ -590,12 +687,26 @@ section > h2 {
         grid-template-columns: 1fr;
     }
 
+    .about-card {
+        text-align: center;
+        padding: 28px 22px;
+    }
+
     .about-icon {
         margin: 0 auto 15px;
     }
 
-    .about-card {
-        text-align: center;
+    .about-content ul {
+        text-align: left;
+        display: inline-block;
+    }
+
+    .evaluation-photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluation-photos {
+        padding: 20px;
     }
 
     .evaluation-table th,
@@ -605,26 +716,56 @@ section > h2 {
     }
 }
 
-@media (max-width: 480px) {
-    section {
-        padding: 65px 0;
+@media (max-width: 520px) {
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .card {
-        padding: 22px;
+    nav {
+        width: 92%;
     }
 
-    .about-card {
-        padding: 25px;
+    .nav-links {
+        gap: 10px 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+
+    .hero-content {
+        width: 90%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
     }
 
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
     }
+
+    .button {
+        width: 100%;
+    }
+
+    .quiz-score {
+        gap: 5px;
+    }
+
+    .score-number {
+        font-size: 1rem;
+    }
+
+    .score-label {
+        font-size: 0.6rem;
+    }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
